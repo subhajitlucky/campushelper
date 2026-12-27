@@ -59,6 +59,7 @@ const navItems = [
 function Wordmark({ onClick }: { onClick?: () => void }) {
   return (
     <Link
+      prefetch={false}
       href="/"
       onClick={onClick}
       aria-label="Campus Helper — home"
@@ -187,6 +188,7 @@ function AccountMenu({
           <div className="my-1 h-px bg-border-subtle" />
 
           <Link
+            prefetch={false}
             href="/dashboard"
             onClick={() => {
               setOpen(false);
@@ -290,6 +292,7 @@ export default function Navbar() {
               const active = isActive(item.href);
               return (
                 <Link
+                  prefetch={false}
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
@@ -319,7 +322,7 @@ export default function Navbar() {
               size="sm"
               className="mr-1 hidden h-9 rounded-xl px-3 sm:inline-flex"
             >
-              <Link href="/post">
+              <Link prefetch={false} href="/post">
                 <Plus className="size-4" aria-hidden="true" />
                 Report an item
               </Link>
@@ -342,7 +345,7 @@ export default function Navbar() {
                 />
               ) : (
                 <Button variant="outline" size="sm" className="h-9 rounded-xl" asChild>
-                  <Link href="/auth/login">
+                  <Link prefetch={false} href="/auth/login">
                     <User className="size-4" aria-hidden="true" />
                     Log in
                   </Link>
@@ -380,6 +383,7 @@ export default function Navbar() {
                 const active = isActive(item.href);
                 return (
                   <Link
+                    prefetch={false}
                     key={item.href}
                     href={item.href}
                     onClick={closeMenu}
@@ -400,7 +404,7 @@ export default function Navbar() {
             <div className="my-2 h-px bg-border-subtle" />
 
             <Button asChild className="h-11 w-full rounded-xl">
-              <Link href="/post" onClick={closeMenu}>
+              <Link prefetch={false} href="/post" onClick={closeMenu}>
                 <Plus className="size-4" aria-hidden="true" />
                 Report an item
               </Link>
@@ -426,7 +430,7 @@ export default function Navbar() {
                 </Button>
               ) : (
                 <Button variant="outline" asChild className="min-h-11">
-                  <Link href="/auth/login" onClick={closeMenu}>
+                  <Link prefetch={false} href="/auth/login" onClick={closeMenu}>
                     <User className="size-4" aria-hidden="true" />
                     Log in
                   </Link>

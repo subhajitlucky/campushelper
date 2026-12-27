@@ -35,9 +35,13 @@ export default function NotificationBell() {
   const [isSignedOut, setIsSignedOut] = useState(false);
 
   useEffect(() => {
+    if (status !== 'authenticated') return;
     let cancelled = false;
+    let pending = false;
 
     const pollUnreadCount = async () => {
+      if (pending || document.hidden) return;
+      pending = true;
       try {
         const response = await fetchWithAuth('/api/notifications/unread-count');
 
@@ -62,18 +66,22 @@ export default function NotificationBell() {
         if (!cancelled && isAuthenticationError(error)) {
           setIsSignedOut(true);
         }
+      } finally {
+        pending = false;
       }
     };
 
+    document.addEventListener('visibilitychange', pollUnreadCount);
     pollUnreadCount();
 
     const intervalId = setInterval(pollUnreadCount, POLL_INTERVAL_MS);
 
     return () => {
       cancelled = true;
+      document.removeEventListener('visibilitychange', pollUnreadCount);
       clearInterval(intervalId);
     };
-  }, [fetchWithAuth]);
+  }, [fetchWithAuth, status]);
 
   if (status === 'unauthenticated' || isSignedOut) {
     return null;
@@ -84,6 +92,7 @@ export default function NotificationBell() {
 
   return (
     <Link
+      prefetch={false}
       href="/notifications"
       aria-label={ariaLabel}
       className={cn(
